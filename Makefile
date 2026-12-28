@@ -20,9 +20,12 @@ CXXFLAGS    := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++17
 ASFLAGS     := -g $(ARCH)
 LDFLAGS     := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS        := -lSDL2_ttf -lfreetype -lSDL2 -lEGL -lGLESv2 -lglapi -ldrm_nouveau \
-               -lcurl -ljansson -larchive -lbz2 -llzma -lzstd -lz \
-               -lmbedtls -lmbedx509 -lmbedcrypto -lnx
+LIBS        := -Wl,--start-group \
+               -lSDL2_ttf -lfreetype -lharfbuzz -lbrotlidec -lbrotlicommon -lpng \
+               -lSDL2 -lEGL -lGLESv2 -lglapi -ldrm_nouveau \
+               -lcurl -ljansson -larchive -lbz2 -llzma -llz4 -lzstd -lexpat -liconv -lz \
+               -lmbedtls -lmbedx509 -lmbedcrypto -lnx \
+               -Wl,--end-group
 LIBDIRS     := $(PORTLIBS) $(LIBNX)
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))

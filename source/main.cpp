@@ -353,7 +353,3 @@ Draw(st);
 TTF_CloseFont(st.lg); TTF_CloseFont(st.sm); TTF_Quit(); SDL_DestroyRenderer(ren); SDL_DestroyWindow(win); SDL_Quit();
 plExit(); curl_global_cleanup(); socketExit(); return 0;
 }
-
-<FollowUp>
-Copy this short **`source/main.cpp`** into **`tegravex/NOS-Toolbox`** along with **`Makefile`** and **`.github/workflows/build.yml`** and hit **Run workflow**—it will compile **`NOS-Toolbox.nro`** in ~30 seconds!
-</FollowUp>
