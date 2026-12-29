@@ -21,9 +21,9 @@ ASFLAGS     := -g $(ARCH)
 LDFLAGS     := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
 LIBS        := -Wl,--start-group \
-               -lSDL2_ttf -lfreetype -lharfbuzz -lbrotlidec -lbrotlicommon -lpng \
+               -lSDL2_ttf -lfreetype -lharfbuzz -lpng \
                -lSDL2 -lEGL -lGLESv2 -lglapi -ldrm_nouveau \
-               -lcurl -ljansson -larchive -lbz2 -llzma -llz4 -lzstd -lexpat -liconv -lz \
+               -lcurl -ljansson -larchive -lbz2 -llzma -llz4 -lzstd -lexpat -lz \
                -lmbedtls -lmbedx509 -lmbedcrypto -lnx \
                -Wl,--end-group
 LIBDIRS     := $(PORTLIBS) $(LIBNX)
